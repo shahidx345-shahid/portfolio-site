@@ -3,7 +3,12 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 
-const roles = ["FULL STACK DEVELOPER", "FRONTEND DEVELOPER", "BACKEND DEVELOPER"]
+const roles = [
+  "FULL STACK & MOBILE ENGINEER",
+  "MERN STACK DEVELOPER",
+  "FLUTTER & KOTLIN DEVELOPER",
+  "PAYMENT GATEWAY SPECIALIST",
+]
 
 export default function TypedText() {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0)
@@ -122,9 +127,8 @@ export default function TypedText() {
         {roles.map((_, index) => (
           <motion.div
             key={index}
-            className={`w-2 h-2 rounded-full ${
-              index === currentRoleIndex ? "bg-emerald-500" : "bg-gray-300 dark:bg-gray-600"
-            }`}
+            className={`w-2 h-2 rounded-full ${index === currentRoleIndex ? "bg-emerald-500" : "bg-gray-300 dark:bg-gray-600"
+              }`}
             animate={{
               scale: index === currentRoleIndex ? 1.2 : 1,
               opacity: index === currentRoleIndex ? 1 : 0.5,

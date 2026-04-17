@@ -12,22 +12,21 @@ interface Skill {
 }
 
 const skills: Skill[] = [
-  { name: "React", level: 90, category: "frontend", color: "#61DAFB", icon: "⚛️" },
-  { name: "Next.js", level: 85, category: "frontend", color: "#000000", icon: "▲" },
-  { name: "TypeScript", level: 80, category: "frontend", color: "#3178C6", icon: "📘" },
-  { name: "JavaScript", level: 95, category: "frontend", color: "#F7DF1E", icon: "🟨" },
-  { name: "HTML5", level: 95, category: "frontend", color: "#E34F26", icon: "🌐" },
-  { name: "CSS3", level: 90, category: "frontend", color: "#1572B6", icon: "🎨" },
-  { name: "Tailwind", level: 85, category: "frontend", color: "#06B6D4", icon: "💨" },
-  { name: "Node.js", level: 80, category: "backend", color: "#339933", icon: "🟢" },
-  { name: "Express", level: 75, category: "backend", color: "#000000", icon: "🚂" },
-  { name: "MongoDB", level: 70, category: "backend", color: "#47A248", icon: "🍃" },
-  { name: "PostgreSQL", level: 65, category: "backend", color: "#336791", icon: "🐘" },
-  { name: "Python", level: 75, category: "backend", color: "#3776AB", icon: "🐍" },
-  { name: "Git", level: 85, category: "tools", color: "#F05032", icon: "📚" },
-  { name: "Docker", level: 60, category: "tools", color: "#2496ED", icon: "🐳" },
-  { name: "AWS", level: 55, category: "tools", color: "#FF9900", icon: "☁️" },
-  { name: "Figma", level: 70, category: "tools", color: "#F24E1E", icon: "🎯" },
+  // Frontend
+  { name: "React.js", level: 92, category: "frontend", color: "#61DAFB", icon: "⚛️" },
+  { name: "Next.js", level: 88, category: "frontend", color: "#ffffff", icon: "▲" },
+  // Backend
+  { name: "Node.js", level: 85, category: "backend", color: "#339933", icon: "🟢" },
+  { name: "Express.js", level: 82, category: "backend", color: "#404040", icon: "🚂" },
+  { name: "MongoDB", level: 80, category: "backend", color: "#47A248", icon: "🍃" },
+  { name: "REST API", level: 90, category: "backend", color: "#FF6B35", icon: "🔌" },
+  // Mobile
+  { name: "Flutter & Dart", level: 78, category: "tools", color: "#54C5F8", icon: "📱" },
+  { name: "Kotlin", level: 72, category: "tools", color: "#7F52FF", icon: "🤖" },
+  { name: "Firebase", level: 82, category: "backend", color: "#FFCA28", icon: "🔥" },
+  // Payment & DevOps
+  { name: "Payment Gateway", level: 80, category: "tools", color: "#00D09C", icon: "💳" },
+  { name: "Git & GitHub", level: 90, category: "tools", color: "#F05032", icon: "📚" },
 ]
 
 export default function SkillOrb() {
@@ -79,11 +78,10 @@ export default function SkillOrb() {
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setSelectedCategory(category)}
-            className={`px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border ${
-              selectedCategory === category
-                ? "bg-gradient-to-r from-emerald-500 to-blue-500 text-white border-transparent shadow-lg shadow-emerald-500/25"
-                : "bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white border-gray-300 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/20"
-            }`}
+            className={`px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border ${selectedCategory === category
+              ? "bg-gradient-to-r from-emerald-500 to-blue-500 text-white border-transparent shadow-lg shadow-emerald-500/25"
+              : "bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white border-gray-300 dark:border-white/10 hover:border-gray-400 dark:hover:border-white/20"
+              }`}
           >
             {category.charAt(0).toUpperCase() + category.slice(1)}
             <span className="ml-2 text-xs opacity-75">
@@ -167,18 +165,21 @@ export default function SkillOrb() {
               {skills.filter((s) => s.category === "frontend").length}
             </div>
             <div className="text-gray-700 dark:text-gray-300 font-medium">Frontend Technologies</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">React.js, Next.js</div>
           </div>
           <div className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-none">
             <div className="text-3xl font-bold text-green-500 dark:text-green-400 mb-2">
               {skills.filter((s) => s.category === "backend").length}
             </div>
             <div className="text-gray-700 dark:text-gray-300 font-medium">Backend Technologies</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Node.js, MongoDB, Firebase</div>
           </div>
           <div className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-none">
             <div className="text-3xl font-bold text-purple-500 dark:text-purple-400 mb-2">
               {skills.filter((s) => s.category === "tools").length}
             </div>
-            <div className="text-gray-700 dark:text-gray-300 font-medium">Development Tools</div>
+            <div className="text-gray-700 dark:text-gray-300 font-medium">Mobile & Tools</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Flutter, Kotlin, Git</div>
           </div>
         </div>
       </motion.div>

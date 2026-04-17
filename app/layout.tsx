@@ -7,10 +7,9 @@ import { ThemeProvider } from "@/components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Shahid Hussain | Full Stack Developer",
+  title: "Shahid Hussain | Full Stack & Mobile Engineer",
   description:
-    "Portfolio showcasing my work as a full stack developer specializing in React, Next.js, and modern web technologies.",
-    generator: 'v0.dev'
+    "Full Stack & Mobile Engineer specializing in MERN/Next.js, Flutter, and secure payment-integrated solutions. Available for freelance and full-time roles.",
 }
 
 export default function RootLayout({
@@ -20,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={inter.className} suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           {children}
         </ThemeProvider>

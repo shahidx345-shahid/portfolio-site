@@ -48,9 +48,8 @@ export default function ProjectCard({
               src={image || "/placeholder.svg"}
               alt={title}
               fill
-              className={`object-cover transition-all duration-500 group-hover:scale-110 ${
-                imageLoaded ? "opacity-100" : "opacity-0"
-              }`}
+              className={`object-cover transition-all duration-500 group-hover:scale-110 ${imageLoaded ? "opacity-100" : "opacity-0"
+                }`}
               onLoad={() => setImageLoaded(true)}
               onError={() => setImageError(true)}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
